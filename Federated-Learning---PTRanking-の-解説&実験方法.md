@@ -1,4 +1,4 @@
-### パラメータの設定
+## パラメータの設定
 
 `ptranking/ltr_federation/eval/federated_parameter.py`の`def default_para_dict`からそれぞれのパラメータの変更を行うことができる
 
@@ -13,4 +13,12 @@ n_iterations = params["interactions_budget"] // n_clients // interactions_per_fe
 |  `interactions_per_feedback` |  クライアントサイドでの更新回数  |
 
 `interactions_budget` をもとにサーバー/クライアントでのinteractionの回数が決まっていく
+
+## 学習の進み方
+
+### Linear Rankerを使う場合
+
+
+
+
  
