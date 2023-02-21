@@ -18,6 +18,11 @@ n_iterations = params["interactions_budget"] // n_clients // interactions_per_fe
 
 ### Linear Rankerを使う場合
 
+- Scoring Functionを調整する
+
+`ptranking/base/point/ranker.py`の`def ini_pointsf`でRankerのパラメータ内部を見ることができる
+
+
 
 
 
