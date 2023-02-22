@@ -35,7 +35,14 @@ n_iterations = params["interactions_budget"] // n_clients // interactions_per_fe
 
 - 重みにnoiseを追加する
 
-- 後から考える部分: ニューラルネットと線形モデルでどのように重みにnoiseを追加するのかということ
+- `ptranking/ltr_federation/util/dp.py` `def gamma_noise`でgammma noiseを生成している
+
+- `e_s_list = [(1.2, 3), (2.3, 3), (4.5, 5), (10, 5)]` のようなリストでdifferential privacyのパラメータ**Sensitivity**や**epsilon**を保管する
+
+[参考: 差分プライバシーによるデータ活用最前線](https://event.dbsj.org/deim2022/post/tutorial/deim2022_tutorial_T5.pdf)
+
+
+- 後から考える部分: ニューラルネットと線形モデルで重みにnoiseを追加する方法の違い
 
 ### click modelについて
 
