@@ -1,20 +1,52 @@
 ## パラメータの設定
 
-`ptranking/ltr_federation/eval/federated_parameter.py`の`def default_para_dict`からそれぞれのパラメータの変更を行うことができる
+- 以下のコードで実験のパラメータの設定を行う
+
+  - `ptranking/ltr_federation/eval/federated_parameter.py`の`def default_para_dict`
+
+  - `ptranking/ltr_federation/eval/ltr_federated.py` の `def kfold_cv_eval` 
+
+- パラメータは以下のような関係性になっている
 
 ```a.py
-n_iterations = params["interactions_budget"] // n_clients // interactions_per_feedback
+fed_epochs = interaction_budget // num_clients // interactions_per_feedback
 ```
 
 |  変数名  |  役割  |
 | ---- | ---- |
-|  `n_iterations` |  サーバーサイドでの更新回数  |
-|  `n_clients`  |  クライアントの数  |
+|  `fed_epochs` |  サーバーサイドでの更新回数  |
+|  `num_clients`  |  クライアントの数  |
 |  `interactions_per_feedback` |  クライアントサイドでの更新回数  |
 
-`interactions_budget` をもとにサーバー/クライアントでのinteractionの回数が決まっていく
+- `interactions_budget` をもとにサーバー/クライアントでのinteractionの回数が決まっていく
 
 ## 学習の進み方
+
+### Online LTR
+
+- `ptranking/ltr_federation/federated_debiasing/federated_pdgd.py` `def online_learning_to_rank` でfederated rankerの定義
+
+- まずはランキングシステムを見る
+
+```a.py
+with torch.no_grad()
+```
+
+- 適合度を計算する
+
+- ndcgを計測する
+
+- 計算した適合度順に文書を並べ替える
+
+### click relevance と stop relevance
+
+- 文書の適合度によって、文書をクリックする確率や、探索をやめる確率を定める
+
+- 確率によって、Perfect、Navigational、Informationalなどの探索モデルを考える
+
+
+
+
 
 ### Linear Rankerを使う場合
 
@@ -43,12 +75,5 @@ n_iterations = params["interactions_budget"] // n_clients // interactions_per_fe
 
 
 - 後から考える部分: ニューラルネットと線形モデルで重みにnoiseを追加する方法の違い
-
-### click modelについて
-
-- そもそもクリックモデルはどのような役割を持っているのか
-
-
-
 
  
