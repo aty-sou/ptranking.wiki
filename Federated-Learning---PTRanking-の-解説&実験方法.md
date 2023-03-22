@@ -3,8 +3,9 @@
 - 以下のコードで実験のパラメータの設定を行う
 
   - `ptranking/ltr_federation/eval/federated_parameter.py`の`def default_para_dict`
+    - l31行目、num_clientの数などを変える
 
-  - `ptranking/ltr_federation/eval/ltr_federated.py` の `def kfold_cv_eval` 
+
 
 - パラメータは以下のような関係性になっている
 
