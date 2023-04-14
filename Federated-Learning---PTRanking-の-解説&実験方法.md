@@ -5,6 +5,8 @@
   - `ptranking/ltr_federation/eval/federated_parameter.py`の`def default_para_dict`
     - l31行目、num_clientの数などを変える
 
+  - federated_server のl66 FederatedClientのn_clients=self.num_clientsに変更
+
 
 
 - パラメータは以下のような関係性になっている
