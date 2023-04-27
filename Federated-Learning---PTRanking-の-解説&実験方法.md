@@ -7,6 +7,11 @@
 
   - federated_server のl66 FederatedClientのn_clients=self.num_clientsに変更
 
+- `ptranking/base/ranker.py`の`class Evaluator()`でndcgなどの関数
+
+- `ptranking/ltr_adhoc/eval/parameter.py` の `class CVTape / def fold_evaluation:` foldごとの評価を行う
+
+
 
 
 - パラメータは以下のような関係性になっている
